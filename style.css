@@ -1,0 +1,2933 @@
+﻿/*=========================================================
+    COMMUNITY HEALTH DASHBOARD
+    Modern Professional Dashboard UI
+=========================================================*/
+
+/*=============================
+        CSS VARIABLES
+==============================*/
+
+:root{
+
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --secondary:#0f766e;
+
+    --success:#16a34a;
+    --warning:#f59e0b;
+    --danger:#dc2626;
+    --info:#0891b2;
+
+    --background:#f4f7fb;
+    --surface:#ffffff;
+    --surface-light:#f8fafc;
+
+    --text:#1f2937;
+    --text-light:#6b7280;
+
+    --border:#dbe3ee;
+
+    --shadow-small:0 2px 8px rgba(0,0,0,.05);
+    --shadow-medium:0 8px 22px rgba(0,0,0,.08);
+    --shadow-large:0 15px 35px rgba(0,0,0,.12);
+
+    --radius-small:10px;
+    --radius:18px;
+    --radius-large:28px;
+
+    --transition:.3s ease;
+}
+
+/*=============================
+            RESET
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--background);
+
+    color:var(--text);
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    line-height:1.6;
+
+    overflow-x:hidden;
+
+}
+
+/*=============================
+        GLOBAL ELEMENTS
+==============================*/
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+    transition:var(--transition);
+
+}
+
+input,
+select{
+
+    outline:none;
+
+    border:none;
+
+    font-size:15px;
+
+}
+
+h1,h2,h3,h4,h5{
+
+    font-weight:700;
+
+}
+
+section{
+
+    margin-bottom:28px;
+
+}
+
+/*=============================
+        MAIN LAYOUT
+==============================*/
+
+.dashboard{
+
+    display:grid;
+
+    grid-template-columns:
+
+        280px
+
+        1fr;
+
+    min-height:100vh;
+
+}
+
+/*=============================
+            SIDEBAR
+==============================*/
+
+.sidebar{
+
+    background:linear-gradient(
+
+        180deg,
+
+        #0f172a,
+
+        #172554
+
+    );
+
+    color:white;
+
+    padding:30px;
+
+    position:sticky;
+
+    top:0;
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    box-shadow:var(--shadow-large);
+
+}
+
+.sidebar-logo{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.sidebar-logo h2{
+
+    font-size:28px;
+
+    margin-bottom:8px;
+
+}
+
+.sidebar-logo p{
+
+    font-size:14px;
+
+    color:#cbd5e1;
+
+}
+
+.sidebar nav{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.sidebar nav a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    transition:.25s;
+
+    font-size:15px;
+
+    font-weight:500;
+
+}
+
+.sidebar nav a:hover{
+
+    background:rgba(255,255,255,.12);
+
+    transform:translateX(6px);
+
+}
+
+.sidebar nav a.active{
+
+    background:var(--primary);
+
+}
+
+/*=============================
+        CONTENT AREA
+==============================*/
+
+.main-content{
+
+    padding:35px;
+
+}
+
+/*=============================
+            HEADER
+==============================*/
+
+.header{
+
+    margin-bottom:28px;
+
+}
+
+.header h1{
+
+    font-size:34px;
+
+    color:var(--primary-dark);
+
+}
+
+.header p{
+
+    margin-top:6px;
+
+    color:var(--text-light);
+
+    font-size:15px;
+
+}
+
+/*=============================
+            TOPBAR
+==============================*/
+
+.topbar{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:18px 24px;
+
+    box-shadow:var(--shadow-medium);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:30px;
+
+}
+
+/*=============================
+        SEARCH GROUP
+==============================*/
+
+.search-group{
+
+    display:flex;
+
+    align-items:center;
+
+    flex:1;
+
+    min-width:320px;
+
+    background:var(--surface-light);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+}
+
+.search-group input{
+
+    flex:1;
+
+    background:transparent;
+
+    padding:14px 18px;
+
+    font-size:15px;
+
+}
+
+.search-group button{
+
+    width:55px;
+
+    height:52px;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:18px;
+
+}
+
+.search-group button:hover{
+
+    background:var(--primary-dark);
+
+}
+
+/*=============================
+        TOPBAR ACTIONS
+==============================*/
+
+.topbar-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+.date-box,
+.time-box{
+
+    background:var(--surface-light);
+
+    border:1px solid var(--border);
+
+    padding:10px 18px;
+
+    border-radius:14px;
+
+    min-width:120px;
+
+    text-align:center;
+
+    font-weight:600;
+
+}
+
+/*=============================
+        ACTION BUTTONS
+==============================*/
+
+.action-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    padding:12px 18px;
+
+    background:var(--primary);
+
+    color:white;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.action-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-small);
+
+}
+
+.upload-btn{
+
+    background:var(--success);
+
+}
+
+.theme-btn{
+
+    background:#111827;
+
+}
+/*=========================================================
+                PART 2
+        KPI CARDS • FILTERS • TRENDS
+=========================================================*/
+
+
+/*==============================
+        SECTION TITLES
+===============================*/
+
+.section-title{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:18px;
+
+}
+
+.section-title h2{
+
+    font-size:24px;
+
+    color:var(--primary-dark);
+
+}
+
+.section-title p{
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+}
+
+
+
+/*==============================
+            KPI GRID
+===============================*/
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+    margin-bottom:35px;
+
+}
+
+
+
+/*==============================
+            KPI CARD
+===============================*/
+
+.stat-card{
+
+    background:var(--surface);
+
+    border-radius:20px;
+
+    padding:24px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    min-height:170px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-small);
+
+    transition:var(--transition);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-large);
+
+}
+
+
+
+.stat-card h4{
+
+    color:var(--text-light);
+
+    font-size:15px;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+    line-height:1.4;
+
+}
+
+
+
+.stat-card strong{
+
+    font-size:42px;
+
+    color:var(--secondary);
+
+    line-height:1;
+
+    font-weight:700;
+
+}
+
+
+
+.stat-card span{
+
+    margin-top:10px;
+
+    color:var(--text-light);
+
+    font-size:13px;
+
+}
+
+
+
+/*==============================
+        COLOR VARIANTS
+===============================*/
+
+.stat-card.primary::before{
+
+    background:var(--primary);
+
+}
+
+.stat-card.success::before{
+
+    background:var(--success);
+
+}
+
+.stat-card.warning::before{
+
+    background:var(--warning);
+
+}
+
+.stat-card.danger::before{
+
+    background:var(--danger);
+
+}
+
+.stat-card.info::before{
+
+    background:var(--info);
+
+}
+
+
+
+/*==============================
+        TREND GRID
+===============================*/
+
+.trend-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:22px;
+
+    margin-bottom:35px;
+
+}
+
+
+
+/*==============================
+        TREND CARD
+===============================*/
+
+.trend-card{
+
+    background:var(--surface);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-small);
+
+    transition:var(--transition);
+
+}
+
+
+
+.trend-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-medium);
+
+}
+
+
+
+.trend-card h4{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+.trend-value{
+
+    font-size:42px;
+
+    text-align:center;
+
+    color:var(--secondary);
+
+    font-weight:700;
+
+}
+
+
+
+.trend-card p{
+
+    text-align:center;
+
+    margin-top:10px;
+
+    color:var(--text-light);
+
+}
+
+
+
+/*==============================
+        COMMON CARD
+===============================*/
+
+.card{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-small);
+
+}
+
+
+
+/*==============================
+        FILTER PANEL
+===============================*/
+
+.filter-panel{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:25px;
+
+    border:1px solid var(--border);
+
+    margin-bottom:35px;
+
+    box-shadow:var(--shadow-small);
+
+}
+
+
+
+.filter-panel h3{
+
+    margin-bottom:22px;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+/*==============================
+        FILTER GRID
+===============================*/
+
+.filter-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+
+    gap:18px;
+
+}
+
+
+
+/*==============================
+        FILTER ITEM
+===============================*/
+
+.filter-item{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+
+
+.filter-item label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:var(--text-light);
+
+}
+
+
+
+.filter-item select{
+
+    background:var(--surface-light);
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    padding:12px 14px;
+
+    height:48px;
+
+    transition:var(--transition);
+
+}
+
+
+
+.filter-item select:hover{
+
+    border-color:var(--primary);
+
+}
+
+
+
+.filter-item select:focus{
+
+    border-color:var(--primary);
+
+}
+
+
+
+/*==============================
+        RESET BUTTON
+===============================*/
+
+.reset-btn{
+
+    margin-top:25px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    background:var(--danger);
+
+    color:white;
+
+    padding:13px 22px;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+}
+
+
+
+.reset-btn:hover{
+
+    background:#b91c1c;
+
+}
+
+
+
+/*==============================
+        CARD ANIMATIONS
+===============================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+.card,
+
+.stat-card,
+
+.trend-card,
+
+.filter-panel{
+
+    animation:fadeUp .6s ease;
+
+}
+
+
+
+/*==============================
+        HOVER GLOW
+===============================*/
+
+.stat-card:hover,
+
+.trend-card:hover,
+
+.card:hover{
+
+    border-color:rgba(37,99,235,.25);
+
+}
+/*=========================================================
+                PART 3
+    SPOTLIGHT • SUMMARY • INSIGHTS • REPORTS
+=========================================================*/
+
+
+/*==================================
+        DASHBOARD GRID
+===================================*/
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:24px;
+
+    margin-bottom:35px;
+
+}
+
+
+
+/*==================================
+        SPOTLIGHT CARD
+===================================*/
+
+.spotlight-card{
+
+    background:var(--surface);
+
+    border-radius:24px;
+
+    padding:28px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-medium);
+
+    transition:var(--transition);
+
+}
+
+.spotlight-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:var(--shadow-large);
+
+}
+
+
+
+/*==================================
+    SPOTLIGHT HEADER
+===================================*/
+
+.spotlight-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:24px;
+
+}
+
+.spotlight-header h3{
+
+    font-size:24px;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+/*==================================
+    PATIENT NAME
+===================================*/
+
+#spotlightName{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--secondary);
+
+    margin-bottom:10px;
+
+}
+
+
+
+/*==================================
+    SUMMARY TEXT
+===================================*/
+
+#spotlightSummary{
+
+    font-size:15px;
+
+    color:var(--text-light);
+
+    line-height:1.7;
+
+    margin-bottom:25px;
+
+}
+
+
+
+/*==================================
+    DETAILS GRID
+===================================*/
+
+.spotlight-details{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+}
+
+
+
+.detail-box{
+
+    background:var(--surface-light);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:18px;
+
+    text-align:center;
+
+}
+
+.detail-box h5{
+
+    color:var(--text-light);
+
+    margin-bottom:8px;
+
+    font-size:13px;
+
+}
+
+.detail-box span{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+/*==================================
+        RISK BADGES
+===================================*/
+
+.risk-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:110px;
+
+    min-height:38px;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+
+
+.risk-badge.low{
+
+    background:var(--success);
+
+}
+
+
+
+.risk-badge.moderate{
+
+    background:var(--warning);
+
+}
+
+
+
+.risk-badge.high{
+
+    background:#f97316;
+
+}
+
+
+
+.risk-badge.critical{
+
+    background:var(--danger);
+
+}
+
+
+
+/*==================================
+        HEALTH SCORE
+===================================*/
+
+.meter-bg{
+
+    fill:none;
+
+    stroke:#e5e7eb;
+
+    stroke-width:16;
+
+}
+.meter-progress{
+
+    fill:none;
+
+    stroke:url(#meterGradient);
+
+    stroke-width:16;
+
+    stroke-linecap:round;
+
+    transform:rotate(-90deg);
+
+    transform-origin:110px 110px;
+
+    stroke-dasharray:565;
+
+    stroke-dashoffset:565;
+
+    transition:stroke-dashoffset .8s ease;
+
+}
+.health-score-card{
+
+    background:var(--surface);
+
+    border-radius:24px;
+
+    padding:28px;
+
+    text-align:center;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-medium);
+
+}
+
+
+
+.health-score-card h3{
+
+    margin-bottom:24px;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+.score-circle{
+
+      width:220px;
+
+    height:220px;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+.score-circle svg{
+
+    width:220px;
+
+    overflow:visible;
+    height:220px;
+
+}
+
+
+
+.score-circle text{
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+
+
+.health-status{
+
+    margin-top:18px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--secondary);
+
+}
+
+
+
+/*==================================
+        QUICK SUMMARY
+===================================*/
+
+.summary-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+
+    gap:18px;
+
+    margin-top:25px;
+
+}
+
+
+
+.summary-card{
+
+    background:var(--surface-light);
+
+    border-radius:18px;
+
+    border:1px solid var(--border);
+
+    padding:20px;
+
+    text-align:center;
+
+}
+
+
+
+.summary-card h5{
+
+    color:var(--text-light);
+
+    margin-bottom:12px;
+
+}
+
+
+
+.summary-card strong{
+
+    font-size:28px;
+
+    color:var(--secondary);
+
+}
+
+
+
+/*==================================
+        INSIGHT SECTION
+===================================*/
+
+.insight-card{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    border:1px solid var(--border);
+
+}
+
+
+
+.insight-card h3{
+
+    margin-bottom:18px;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+.insight-card ul{
+
+    list-style:none;
+
+}
+
+
+
+.insight-card li{
+
+    padding:14px 0;
+
+    border-bottom:1px solid var(--border);
+
+    line-height:1.6;
+
+}
+
+
+
+.insight-card li:last-child{
+
+    border-bottom:none;
+
+}
+
+
+
+/*==================================
+        FINDINGS
+===================================*/
+
+.finding-card{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    border:1px solid var(--border);
+
+}
+
+
+
+.finding-card h3{
+
+    margin-bottom:18px;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+.finding-card ul{
+
+    list-style:none;
+
+}
+
+
+
+.finding-card li{
+
+    padding:14px 0;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+
+
+.finding-card li:last-child{
+
+    border-bottom:none;
+
+}
+
+
+
+/*==================================
+    RECOMMENDATIONS
+===================================*/
+
+.recommendation-card{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    border:1px solid var(--border);
+
+}
+
+
+
+.recommendation-card h3{
+
+    margin-bottom:18px;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+.recommendation-card ul{
+
+    list-style:none;
+
+}
+
+
+
+.recommendation-card li{
+
+    padding:14px;
+
+    margin-bottom:12px;
+
+    background:#ecfdf5;
+
+    border-left:5px solid var(--success);
+
+    border-radius:12px;
+
+    line-height:1.6;
+
+}
+
+
+
+/*==================================
+        EMPTY STATES
+===================================*/
+
+.empty-no-data{
+
+    text-align:center;
+
+    color:var(--text-light);
+
+    font-size:16px;
+
+    padding:40px 20px;
+
+}
+
+
+
+/*==================================
+        FADE ANIMATION
+===================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+.spotlight-card,
+
+.health-score-card,
+
+.summary-card,
+
+.insight-card,
+
+.finding-card,
+
+.recommendation-card{
+
+    animation:fadeIn .5s ease;
+
+}
+/*=========================================================
+                PART 4
+    CHARTS • TABLES • REPORTS • EXPORT
+=========================================================*/
+
+
+/*==================================
+        CHART SECTION
+===================================*/
+
+.chart-section{
+
+    margin-bottom:35px;
+
+}
+
+.chart-section h2{
+
+    color:var(--primary-dark);
+
+    margin-bottom:20px;
+
+}
+
+
+
+/*==================================
+        CHART GRID
+===================================*/
+
+.chart-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+
+    gap: 80px;
+
+}
+
+
+
+/*==================================
+        CHART CARD
+===================================*/
+
+.chart-card{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:22px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-small);
+
+    transition:var(--transition);
+    margin-bottom:50px;
+    position:relative;
+
+}
+
+
+
+.chart-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:var(--shadow-large);
+
+}
+
+
+
+.chart-card h3{
+
+    text-align:center;
+
+    color:var(--primary-dark);
+
+    margin-bottom:20px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+}
+
+
+
+.chart-card canvas{
+
+    width:100% !important;
+
+    height:300px !important;
+
+}
+
+
+
+/*==================================
+        PATIENT SEARCH
+===================================*/
+
+.patient-search{
+
+    margin-top:35px;
+
+}
+
+
+
+.patient-search h2{
+
+    color:var(--primary-dark);
+
+    margin-bottom:20px;
+
+}
+
+
+
+/*==================================
+        SEARCH RESULT CARD
+===================================*/
+
+.patient-details{
+
+    background:var(--surface);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-small);
+
+    overflow-x:auto;
+
+}
+
+
+
+/*==================================
+        PATIENT TABLE
+===================================*/
+
+.patient-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+
+.patient-table tr{
+
+    transition:.25s;
+
+}
+
+
+
+.patient-table tr:hover{
+
+    background:#f8fafc;
+
+}
+
+
+
+.patient-table td{
+
+    padding:16px;
+
+    border-bottom:1px solid var(--border);
+
+    vertical-align:middle;
+
+}
+
+
+
+.patient-table td:first-child{
+
+    font-weight:700;
+
+    width:40%;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+/*==================================
+        REPORT GRID
+===================================*/
+
+.report-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:22px;
+
+    margin-top:30px;
+
+}
+
+
+
+/*==================================
+        REPORT CARD
+===================================*/
+
+.report-card{
+
+    background:var(--surface);
+
+    border-radius:22px;
+
+    padding:24px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-small);
+
+}
+
+
+
+.report-card h3{
+
+    color:var(--primary-dark);
+
+    margin-bottom:18px;
+
+}
+
+
+
+.report-card ul{
+
+    list-style:none;
+
+}
+
+
+
+.report-card li{
+
+    padding:12px 0;
+
+    border-bottom:1px solid var(--border);
+
+    line-height:1.6;
+
+}
+
+
+
+.report-card li:last-child{
+
+    border-bottom:none;
+
+}
+
+
+
+/*==================================
+        EXPORT BUTTONS
+===================================*/
+
+.export-section{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:14px;
+
+    margin-top:25px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.export-section button{
+
+    min-width:150px;
+
+}
+
+
+
+/*==================================
+        CSV BUTTON
+===================================*/
+
+.export-csv{
+
+    background:var(--success);
+
+    color:white;
+
+}
+
+
+
+.export-csv:hover{
+
+    background:#15803d;
+
+}
+
+
+
+/*==================================
+        PDF BUTTON
+===================================*/
+
+.export-pdf{
+
+    background:var(--danger);
+
+    color:white;
+
+}
+
+
+
+.export-pdf:hover{
+
+    background:#b91c1c;
+
+}
+
+
+
+/*==================================
+        PRINT BUTTON
+===================================*/
+
+.print-btn{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+
+.print-btn:hover{
+
+    background:var(--primary-dark);
+
+}
+
+
+
+/*==================================
+        SCROLLBAR
+===================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+
+
+::-webkit-scrollbar-track{
+
+    background:#edf2f7;
+
+}
+
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#94a3b8;
+
+    border-radius:20px;
+
+}
+
+
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#64748b;
+
+}
+
+
+
+/*==================================
+        PRINT MODE
+===================================*/
+
+@media print{
+
+    body{
+
+        background:white;
+
+    }
+
+    .sidebar,
+
+    .topbar,
+
+    .search-group,
+
+    .filter-panel,
+
+    .export-section,
+
+    button{
+
+        display:none !important;
+
+    }
+
+    .main-content{
+
+        padding:0;
+
+        margin:0;
+
+        width:100%;
+
+    }
+
+    .chart-card,
+
+    .report-card,
+
+    .stat-card,
+
+    .spotlight-card{
+
+        box-shadow:none;
+
+        border:1px solid #999;
+
+        break-inside:avoid;
+
+    }
+
+}
+
+
+
+/*==================================
+        CARD FADE EFFECT
+===================================*/
+
+.chart-card,
+
+.report-card,
+
+.patient-details{
+
+    animation:fadeUp .6s ease;
+
+}
+/*=========================================================
+                PART 5
+        DARK MODE • LOADER • RESPONSIVE
+=========================================================*/
+
+
+/*==================================
+            LOADER
+===================================*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(255,255,255,.96);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:9999;
+
+    transition:opacity .4s ease;
+
+}
+
+
+
+.loader-box{
+
+    width:360px;
+
+    text-align:center;
+
+}
+
+
+
+.loader-box h2{
+
+    color:var(--primary-dark);
+
+    margin-bottom:20px;
+
+}
+
+
+
+.loader-bar{
+
+    width:100%;
+
+    height:12px;
+
+    background:#e5e7eb;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+}
+
+
+
+.loader-progress{
+
+    width:0;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    border-radius:999px;
+
+    transition:width .25s;
+
+}
+
+
+
+#loaderPercent{
+
+    margin-top:15px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--primary-dark);
+
+}
+
+
+
+/*==================================
+        TOAST NOTIFICATION
+===================================*/
+
+.toast{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    background:var(--secondary);
+
+    color:white;
+
+    padding:15px 22px;
+
+    border-radius:14px;
+
+    box-shadow:var(--shadow-large);
+
+    transform:translateY(120px);
+
+    opacity:0;
+
+    transition:.35s ease;
+
+    z-index:10000;
+
+    font-weight:600;
+
+}
+
+
+
+.toast.show{
+
+    transform:translateY(0);
+
+    opacity:1;
+
+}
+
+
+
+/*==================================
+        GENERAL ANIMATIONS
+===================================*/
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+.main-content>*{
+
+    animation:slideUp .6s ease;
+
+}
+
+
+
+/*==================================
+        DARK MODE
+===================================*/
+
+body.dark{
+
+    --background:#0f172a;
+
+    --surface:#1e293b;
+
+    --surface-light:#273549;
+
+    --text:#f1f5f9;
+
+    --text-light:#cbd5e1;
+
+    --border:#334155;
+
+}
+
+
+
+body.dark .sidebar{
+
+    background:linear-gradient(
+
+        180deg,
+
+        #020617,
+
+        #172554
+
+    );
+
+}
+
+
+
+body.dark .chart-card,
+
+body.dark .card,
+
+body.dark .stat-card,
+
+body.dark .trend-card,
+
+body.dark .spotlight-card,
+
+body.dark .summary-card,
+
+body.dark .report-card,
+
+body.dark .patient-details,
+
+body.dark .filter-panel,
+
+body.dark .health-score-card{
+
+    background:var(--surface);
+
+}
+
+
+
+body.dark input,
+
+body.dark select{
+
+    background:var(--surface-light);
+
+    color:white;
+
+}
+
+
+
+body.dark .patient-table tr:hover{
+
+    background:#334155;
+
+}
+
+
+
+body.dark .detail-box{
+
+    background:#334155;
+
+}
+
+
+
+/*==================================
+        LARGE DESKTOP
+===================================*/
+
+@media (min-width:1600px){
+
+    .main-content{
+
+        padding:45px;
+
+    }
+
+    .chart-grid{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+
+
+/*==================================
+            LAPTOP
+===================================*/
+
+@media (max-width:1200px){
+
+    .dashboard{
+
+        grid-template-columns:240px 1fr;
+
+    }
+
+    .chart-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+
+
+/*==================================
+            TABLET
+===================================*/
+
+@media (max-width:992px){
+
+    .dashboard{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .sidebar{
+
+        position:relative;
+
+        height:auto;
+
+    }
+
+    .main-content{
+
+        padding:22px;
+
+    }
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .chart-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .summary-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+
+
+/*==================================
+            MOBILE
+===================================*/
+
+@media (max-width:768px){
+
+    .topbar{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+    .topbar-actions{
+
+        justify-content:center;
+
+    }
+
+    .search-group{
+
+        min-width:100%;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .trend-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .filter-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .spotlight-details{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .chart-card canvas{
+
+        height:260px !important;
+
+    }
+
+}
+
+
+
+/*==================================
+        SMALL MOBILE
+===================================*/
+
+@media (max-width:480px){
+
+    .main-content{
+
+        padding:15px;
+
+    }
+
+    .header h1{
+
+        font-size:26px;
+
+    }
+
+    .stat-card strong{
+
+        font-size:34px;
+
+    }
+
+    .trend-value{
+
+        font-size:34px;
+
+    }
+
+    .loader-box{
+
+        width:90%;
+
+    }
+
+    .toast{
+
+        left:15px;
+
+        right:15px;
+
+        bottom:15px;
+
+    }
+
+}
+
+
+
+/*==================================
+        FOCUS ACCESSIBILITY
+===================================*/
+
+button:focus,
+
+input:focus,
+
+select:focus{
+
+    outline:3px solid rgba(37,99,235,.25);
+
+    outline-offset:2px;
+
+}
+
+
+
+/*==================================
+        SMOOTH HOVER
+===================================*/
+
+button:hover,
+
+.chart-card:hover,
+
+.stat-card:hover,
+
+.trend-card:hover,
+
+.report-card:hover{
+
+    transition:all .25s ease;
+
+}
+
+
+
+/*==================================
+        END OF FILE
+===================================*/
+
+/*=========================================================
+    VITALVIEW REDESIGN OVERRIDES
+=========================================================*/
+
+:root {
+    --primary:#0e766b;
+    --primary-dark:#115e59;
+    --secondary:#9a6a10;
+    --background:#f5f2ea;
+    --surface:#fffdf8;
+    --surface-light:#f4efe4;
+    --text:#25231d;
+    --text-light:#756f61;
+    --border:#ded4c1;
+    --radius:8px;
+    --radius-small:8px;
+    --radius-large:8px;
+}
+
+body {
+    font-family:Inter,"Segoe UI",Arial,sans-serif;
+    background:
+        radial-gradient(circle at top right, rgba(14,118,107,.12), transparent 34rem),
+        var(--background);
+}
+
+.dashboard {
+    grid-template-columns:250px 1fr;
+}
+
+.sidebar {
+    background:#17231f;
+    padding:24px 18px;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:26px;
+}
+
+.logo i {
+    display:grid;
+    width:44px;
+    height:44px;
+    place-items:center;
+    border-radius:8px;
+    background:#fffdf8;
+    color:var(--primary-dark);
+}
+
+.logo h1 {
+    font-size:22px;
+    line-height:1;
+}
+
+.logo p {
+    color:#c8d7d1;
+    font-size:13px;
+}
+
+.sidebar nav a,
+.topbar,
+.data-status,
+.health-score-card,
+.stat-card,
+.trend-card,
+.filter-section,
+.patient-card,
+.summary-card,
+.chart-card,
+.info-card,
+.patient-details {
+    border-radius:8px;
+}
+
+.sidebar nav a:hover {
+    transform:none;
+}
+
+.topbar,
+.data-status,
+.health-score-card,
+.stat-card,
+.trend-card,
+.filter-section,
+.patient-card,
+.summary-card,
+.chart-card,
+.info-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:0 14px 36px rgba(52,43,27,.08);
+}
+
+.topbar {
+    align-items:flex-start;
+}
+
+.topbar h2 {
+    color:var(--primary-dark);
+    font-size:32px;
+}
+
+.topbar-actions button,
+.upload-btn,
+#reloadDataBtn,
+#resetFiltersBtn,
+.search-group button {
+    border-radius:8px;
+    background:var(--primary);
+    color:white;
+    min-height:42px;
+    padding:0 14px;
+    font-weight:700;
+}
+
+.icon-btn {
+    width:42px;
+    padding:0;
+}
+
+.search-group,
+.date-box,
+.filters select {
+    border-radius:8px;
+}
+
+.overview,
+.patient-section {
+    display:grid;
+    grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);
+    gap:22px;
+}
+
+.stats-grid {
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    margin-bottom:0;
+}
+
+.stat-card {
+    min-height:132px;
+    align-items:flex-start;
+    text-align:left;
+}
+
+.stat-card strong {
+    font-size:34px;
+    color:var(--primary-dark);
+}
+
+.trend-summary,
+.bottom-dashboard {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+}
+
+.bottom-dashboard {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.trend-card span {
+    display:block;
+    font-size:32px;
+    font-weight:800;
+    color:var(--primary-dark);
+    text-align:center;
+}
+
+.filter-section {
+    padding:20px;
+}
+
+.filters {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+}
+
+.filters select {
+    min-height:44px;
+    padding:0 12px;
+    background:var(--surface-light);
+    border:1px solid var(--border);
+}
+
+.charts-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:18px;
+}
+
+.chart-card {
+    margin-bottom:0;
+}
+
+.chart-card h4,
+.info-card h3,
+.patient-card h3,
+.summary-card h3 {
+    color:var(--primary-dark);
+    margin-bottom:14px;
+}
+
+.summary-card {
+    text-align:left;
+}
+
+.summary-card .spotlight-card,
+.summary-grid > div {
+    border-radius:8px;
+    background:var(--surface-light);
+    border:1px solid var(--border);
+}
+
+.summary-grid > div,
+.spotlight-grid > div {
+    padding:14px;
+}
+
+.spotlight-heading,
+.spotlight-grid {
+    display:grid;
+    gap:12px;
+}
+
+.spotlight-heading {
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+}
+
+.spotlight-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.info-card {
+    padding:20px;
+}
+
+.info-card ul,
+.info-card ol {
+    padding-left:20px;
+}
+
+.progress-container {
+    width:100%;
+    height:12px;
+    overflow:hidden;
+    border-radius:999px;
+    background:#e8dfd0;
+}
+
+#loaderProgress {
+    width:0;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,var(--primary),#d8982a);
+}
+
+body.dark {
+    --background:#111816;
+    --surface:#1a2421;
+    --surface-light:#25322e;
+    --text:#f6f1e8;
+    --text-light:#b9c7c0;
+    --border:#344540;
+}
+
+body.dark .sidebar {
+    background:#07110f;
+}
+
+@media (max-width:1100px) {
+    .dashboard,
+    .overview,
+    .patient-section {
+        grid-template-columns:1fr;
+    }
+
+    .sidebar {
+        position:relative;
+        height:auto;
+    }
+
+    .trend-summary,
+    .bottom-dashboard {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width:680px) {
+    .main-content {
+        padding:16px;
+    }
+
+    .trend-summary,
+    .bottom-dashboard,
+    .spotlight-grid {
+        grid-template-columns:1fr;
+    }
+}

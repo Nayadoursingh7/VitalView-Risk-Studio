@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalView Risk Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div id="loader" class="loader">
+        <div class="loader-box">
+            <h2>Loading Risk Studio</h2>
+            <p>Preparing screening analytics...</p>
+            <div class="progress-container"><div id="loaderProgress"></div></div>
+            <span id="loaderPercent">0%</span>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div>
+                    <h1>VitalView</h1>
+                    <p>Risk Studio</p>
+                </div>
+            </div>
+            <nav>
+                <a class="active" href="#dashboard"><i class="fa-solid fa-chart-line"></i>Overview</a>
+                <a href="#analytics"><i class="fa-solid fa-chart-pie"></i>Risk Maps</a>
+                <a href="#reports"><i class="fa-solid fa-file-lines"></i>Action Plan</a>
+                <a href="#patient-search"><i class="fa-solid fa-user-doctor"></i>Record Lookup</a>
+                <a href="#about"><i class="fa-solid fa-circle-info"></i>About</a>
+            </nav>
+        </aside>
+
+        <main id="dashboard" class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>VitalView Risk Studio</h2>
+                    <p>Screening trends, patient lookup, and prevention priorities</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-group">
+                        <input id="searchBox" type="text" placeholder="Record ID, for example P00001">
+                        <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <label class="upload-btn">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                        <span>Upload CSV</span>
+                        <input id="csvUpload" type="file" accept=".csv">
+                    </label>
+                    <div class="date-box">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span id="currentDate">--</span>
+                    </div>
+                    <div class="date-box">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="currentTime">--</span>
+                    </div>
+                    <button id="themeBtn" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                    <button id="exportCSV">CSV</button>
+                    <button id="exportPDF">PDF</button>
+                    <button id="printBtn">Print</button>
+                </div>
+            </header>
+
+            <section class="data-status" aria-label="Dataset and database status">
+                <div>
+                    <span>Dataset</span>
+                    <strong id="dataSource">Loading cardio_train.csv</strong>
+                </div>
+                <div>
+                    <span>Browser Database</span>
+                    <strong id="databaseStatus">Waiting for sync</strong>
+                </div>
+                <button id="reloadDataBtn" type="button"><i class="fa-solid fa-rotate"></i>Reload CSV</button>
+            </section>
+
+            <section class="overview">
+                <div class="health-score-card">
+                    <h3>Population Wellness Score</h3>
+                    <div class="health-meter">
+                        <svg width="220" height="220">
+                            <defs>
+                                <linearGradient id="meterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2f7cf6" />
+                                    <stop offset="100%" stop-color="#1fbf8f" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="110" cy="110" r="90" class="meter-bg"></circle>
+                            <circle id="healthCircle" cx="110" cy="110" r="90" class="meter-progress"></circle>
+                        </svg>
+                        <div class="meter-content">
+                            <h1 id="healthScore">0</h1>
+                            <p>/100</p>
+                            <span id="healthStatus">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><h4>Total Patients</h4><strong id="patients">0</strong></div>
+                    <div class="stat-card"><h4>High BP</h4><strong id="highBP">0</strong></div>
+                    <div class="stat-card"><h4>High Glucose</h4><strong id="highGlucose">0</strong></div>
+                    <div class="stat-card"><h4>High Cholesterol</h4><strong id="highCholesterol">0</strong></div>
+                    <div class="stat-card"><h4>Smokers</h4><strong id="smokers">0</strong></div>
+                    <div class="stat-card"><h4>Alcohol Users</h4><strong id="alcohol">0</strong></div>
+                    <div class="stat-card"><h4>Active</h4><strong id="active">0</strong></div>
+                    <div class="stat-card"><h4>Heart Disease</h4><strong id="cardio">0</strong></div>
+                    <div class="stat-card"><h4>Critical Risk</h4><strong id="critical">0</strong></div>
+                    <div class="stat-card"><h4>Avg. BMI</h4><strong id="averageBMI">0</strong></div>
+                    <div class="stat-card"><h4>Avg. BP</h4><strong id="averageBP">0/0</strong></div>
+                    <div class="stat-card"><h4>Avg. Age</h4><strong id="averageAge">0</strong></div>
+                </div>
+            </section>
+
+            <section class="trend-summary">
+                <div class="trend-card">
+                    <h4><i class="fa-solid fa-heart-circle-bolt"></i>High BP</h4>
+                    <span id="trendBP">0</span>
+                </div>
+                <div class="trend-card">
+                    <h4><i class="fa-solid fa-weight-scale"></i>Obesity</h4>
+                    <span id="trendBMI">0</span>
+                </div>
+                <div class="trend-card">
+                    <h4><i class="fa-solid fa-droplet"></i>High Glucose</h4>
+                    <span id="trendGlucose">0</span>
+                </div>
+                <div class="trend-card">
+                    <h4><i class="fa-solid fa-heart"></i>Heart Disease</h4>
+                    <span id="trendCardio">0</span>
+                </div>
+            </section>
+
+            <section class="filter-section">
+                <div class="section-title"><h3>Screening Filters</h3><span id="resultSummary">Showing all patients</span></div>
+                <div class="filters">
+                    <select id="ageFilter"><option value="all">All Ages</option><option value="0-18">0-18</option><option value="19-30">19-30</option><option value="31-45">31-45</option><option value="46-60">46-60</option><option value="61+">61+</option></select>
+                    <select id="genderFilter"><option value="all">All Genders</option><option value="Male">Male</option><option value="Female">Female</option></select>
+                    <select id="bpFilter"><option value="all">All BP</option><option value="Low">Low</option><option value="Normal">Normal</option><option value="Elevated">Elevated</option><option value="Stage 1">Stage 1</option><option value="Stage 2">Stage 2</option></select>
+                    <select id="bmiFilter"><option value="all">All BMI</option><option value="Underweight">Underweight</option><option value="Normal">Normal</option><option value="Overweight">Overweight</option><option value="Obese">Obese</option></select>
+                    <select id="glucoseFilter"><option value="all">All Glucose</option><option value="Normal">Normal</option><option value="Above Normal">Above Normal</option><option value="High">High</option></select>
+                    <select id="cholesterolFilter"><option value="all">All Cholesterol</option><option value="Normal">Normal</option><option value="Above Normal">Above Normal</option><option value="High">High</option></select>
+                    <select id="smokingFilter"><option value="all">Smoking</option><option value="Smoker">Smoker</option><option value="Non-Smoker">Non-Smoker</option></select>
+                    <select id="alcoholFilter"><option value="all">Alcohol</option><option value="Yes">Yes</option><option value="No">No</option></select>
+                    <select id="activityFilter"><option value="all">Activity</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
+                    <select id="riskFilter"><option value="all">Risk Level</option><option value="Low">Low</option><option value="Moderate">Moderate</option><option value="High">High</option><option value="Critical">Critical</option></select>
+                </div>
+                <div class="filter-actions"><button id="resetFiltersBtn">Reset Filters</button></div>
+            </section>
+
+            <section id="patient-search" class="patient-section">
+                <div class="patient-card">
+                    <h3><i class="fa-solid fa-user"></i>Record Details</h3>
+                    <div id="patientDetails" class="patient-details empty-state">
+                        <div><i class="fa-solid fa-magnifying-glass"></i><p>Search by record ID, for example <strong>P00005</strong>.</p></div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <h3><i class="fa-solid fa-user-shield"></i>Priority Case</h3>
+                    <div class="spotlight-card">
+                        <div class="spotlight-heading">
+                            <strong id="spotlightName">No patient selected</strong>
+                            <span id="riskBadge" class="risk-badge low">N/A</span>
+                        </div>
+                        <p id="spotlightSummary">Loading highest-risk patient profile...</p>
+                        <div class="spotlight-grid">
+                            <div><span>Age</span><strong id="spotlightAge">-</strong></div>
+                            <div><span>BMI</span><strong id="spotlightBMI">-</strong></div>
+                            <div><span>BP</span><strong id="spotlightBP">-</strong></div>
+                            <div><span>Risk</span><strong id="spotlightRisk">-</strong></div>
+                        </div>
+                    </div>
+                    <h3 class="summary-heading"><i class="fa-solid fa-chart-simple"></i>Quick Summary</h3>
+                    <div class="summary-grid">
+                        <div><span>Total Patients</span><strong id="patients2">0</strong></div>
+                        <div><span>Avg. BMI</span><strong id="averageBMI2">0</strong></div>
+                        <div><span>Avg. Age</span><strong id="averageAge2">0</strong></div>
+                        <div><span>Health Score</span><strong id="healthScore2">0</strong></div>
+                        <div><span>High BP</span><strong id="highBP2">0</strong></div>
+                        <div><span>High Glucose</span><strong id="highGlucose2">0</strong></div>
+                        <div><span>High Cholesterol</span><strong id="highCholesterol2">0</strong></div>
+                        <div><span>Heart Disease</span><strong id="cardio2">0</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analytics" class="analytics-section">
+                <div class="section-title"><h3>Risk Maps</h3></div>
+                <div class="charts-grid">
+                    <div class="chart-card"><h4>Age Distribution</h4><canvas id="ageChart"></canvas></div>
+                    <div class="chart-card"><h4>Gender</h4><canvas id="genderChart"></canvas></div>
+                    <div class="chart-card"><h4>Blood Pressure</h4><canvas id="bpChart"></canvas></div>
+                    <div class="chart-card"><h4>BMI</h4><canvas id="bmiChart"></canvas></div>
+                    <div class="chart-card"><h4>Glucose</h4><canvas id="glucoseChart"></canvas></div>
+                    <div class="chart-card"><h4>Cholesterol</h4><canvas id="cholesterolChart"></canvas></div>
+                    <div class="chart-card"><h4>Risk Levels</h4><canvas id="riskChart"></canvas></div>
+                </div>
+            </section>
+
+            <section id="reports" class="bottom-dashboard">
+                <div class="info-card"><h3><i class="fa-solid fa-lightbulb"></i>Signals</h3><ul id="insightList"><li>Loading signals...</li></ul></div>
+                <div class="info-card"><h3><i class="fa-solid fa-trophy"></i>Top Patterns</h3><ol id="topFindings"><li>Loading patterns...</li></ol></div>
+                <div class="info-card"><h3><i class="fa-solid fa-stethoscope"></i>Care Actions</h3><ul id="recommendationList"><li>Loading actions...</li></ul></div>
+            </section>
+
+            <footer id="about"><p>VitalView Risk Studio &copy; 2026</p><p>Built for screening analytics and prevention planning.</p></footer>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
+
+
+
